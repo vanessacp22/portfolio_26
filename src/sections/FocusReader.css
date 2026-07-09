@@ -1,0 +1,310 @@
+/* ── Focused Reading Mode — cream editorial "page" ───────────────
+   A soft, light reader that sits inside the dark browser chrome.
+   Thin borders, subtle shadows, generous spacing. */
+
+.focus-reader {
+  --ink: #f1ede9;
+  --muted: #a39d95;
+  --faint: #6f6a64;
+  --accent: #f58a1f;
+  --line: rgba(255, 255, 255, 0.09);
+  --paper: #181818;
+
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  background: #0f0f0f;
+  color: var(--ink);
+  font-family: 'Inter', system-ui, sans-serif;
+  padding: clamp(26px, 5vw, 56px) clamp(22px, 5vw, 60px) clamp(40px, 6vw, 72px);
+}
+
+/* One editorial column, left-aligned within */
+.focus-reader > * {
+  width: 100%;
+  max-width: 760px;
+}
+
+.fr__label {
+  font-family: monospace;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+
+/* Hero quote — elevated paper card that floats over the page */
+.fr__quote {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(1.6rem, 3.2vw, 2.85rem);
+  line-height: 1.16;
+  letter-spacing: 0.005em;
+  margin: 0;
+  background: var(--paper);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: clamp(22px, 3vw, 36px) clamp(24px, 3.4vw, 42px);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55);
+  position: relative;
+}
+
+/* A soft open-quote that overlaps the card's top edge */
+.fr__quote::before {
+  content: '\201C';
+  position: absolute;
+  top: -0.32em;
+  left: 0.22em;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(3rem, 6vw, 5rem);
+  line-height: 1;
+  color: var(--accent);
+  opacity: 0.22;
+}
+
+.fr__intro {
+  font-weight: 300;
+  font-size: clamp(1rem, 1.5vw, 1.18rem);
+  line-height: 1.72;
+  color: var(--muted);
+  margin: clamp(24px, 3.4vw, 34px) 0 clamp(28px, 4vw, 40px);
+}
+
+/* ── Accordions ─────────────────────────────────────────────── */
+.fr__accordions {
+  border-top: 1px solid var(--line);
+}
+
+.fr__acc {
+  border-bottom: 1px solid var(--line);
+}
+
+.fr__acc-head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  padding: clamp(15px, 2.4vw, 22px) 2px;
+  color: inherit;
+}
+
+.fr__acc-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(1.1rem, 1.7vw, 1.4rem);
+  color: var(--muted);
+  transition: color 0.3s ease;
+}
+.fr__acc.is-open .fr__acc-title {
+  color: var(--ink);
+}
+
+/* Hamburger toggle — three lines that fold into an X when expanded */
+.fr__ham {
+  position: relative;
+  flex-shrink: 0;
+  width: 17px;
+  height: 12px;
+}
+.fr__ham span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1.6px;
+  border-radius: 1px;
+  background: var(--faint);
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 0.25s ease, background-color 0.25s ease;
+}
+.fr__ham span:nth-child(1) { top: 0; }
+.fr__ham span:nth-child(2) { top: 50%; transform: translateY(-50%); }
+.fr__ham span:nth-child(3) { bottom: 0; }
+
+.fr__acc.is-open .fr__ham span {
+  background: var(--accent);
+}
+.fr__acc.is-open .fr__ham span:nth-child(1) {
+  top: 50%;
+  transform: translateY(-50%) rotate(45deg);
+}
+.fr__acc.is-open .fr__ham span:nth-child(2) {
+  opacity: 0;
+}
+.fr__acc.is-open .fr__ham span:nth-child(3) {
+  bottom: 50%;
+  transform: translateY(50%) rotate(-45deg);
+}
+
+.fr__acc-panel {
+  overflow: hidden;
+}
+.fr__acc-body {
+  font-weight: 300;
+  font-size: clamp(0.95rem, 1.3vw, 1.05rem);
+  line-height: 1.78;
+  color: var(--muted);
+  margin: 0;
+  padding: 0 2px clamp(18px, 2.4vw, 24px);
+  max-width: 62ch;
+}
+
+/* ── Lower band ─────────────────────────────────────────────── */
+.fr__lower {
+  margin-top: clamp(34px, 5vw, 56px);
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(26px, 3.5vw, 46px);
+  align-items: start;
+}
+
+.fr__why-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.fr__why-card {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(245, 138, 31, 0.1);
+  color: var(--accent);
+  border: 1px solid rgba(245, 138, 31, 0.35);
+  border-radius: 14px;
+  padding: clamp(12px, 1.8vw, 18px) clamp(20px, 2.6vw, 30px);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.4);
+}
+.fr__why-mark {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(1.4rem, 2.4vw, 2rem);
+  letter-spacing: 0.01em;
+}
+
+.fr__why-text {
+  margin: clamp(16px, 2.2vw, 24px) 0 clamp(22px, 3vw, 32px);
+  font-weight: 300;
+  font-size: clamp(0.92rem, 1.2vw, 1.02rem);
+  line-height: 1.72;
+  color: var(--muted);
+  max-width: 44ch;
+}
+
+.fr__metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(18px, 2.6vw, 28px) clamp(20px, 3vw, 34px);
+}
+.fr__metric {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+.fr__metric-value {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+  line-height: 1;
+  color: var(--ink);
+  padding-bottom: 5px;
+  border-bottom: 2px solid var(--accent);
+}
+.fr__metric-label {
+  font-family: monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--faint);
+}
+
+/* ── Media preview card ─────────────────────────────────────── */
+.fr__media {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  border-radius: 18px;
+  overflow: hidden;
+  padding: clamp(18px, 2.4vw, 26px);
+  color: var(--ink);
+  background:
+    radial-gradient(120% 90% at 70% 18%, rgba(245, 138, 31, 0.12), transparent 55%),
+    linear-gradient(150deg, #232120, #181715 55%, #121110);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+  transition: box-shadow 0.4s ease;
+}
+.fr__media:hover {
+  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.62);
+}
+
+.fr__media-eyebrow {
+  position: absolute;
+  z-index: 1;
+  top: clamp(16px, 2.2vw, 24px);
+  left: clamp(18px, 2.4vw, 26px);
+  font-family: monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #9a8f7e;
+}
+
+.fr__media-play {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: clamp(52px, 6vw, 70px);
+  height: clamp(52px, 6vw, 70px);
+  border-radius: 50%;
+  background: rgba(255, 253, 248, 0.92);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.fr__media:hover .fr__media-play {
+  transform: scale(1.06);
+}
+.fr__media-play svg {
+  width: 42%;
+  height: 42%;
+  fill: var(--accent);
+  transform: translateX(1px);
+}
+
+.fr__media-caption {
+  position: absolute;
+  left: clamp(18px, 2.4vw, 26px);
+  bottom: clamp(16px, 2.2vw, 24px);
+  z-index: 1;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(1.05rem, 1.6vw, 1.35rem);
+  color: var(--ink);
+}
+
+/* ── Responsive ─────────────────────────────────────────────── */
+@media (max-width: 680px) {
+  .fr__lower {
+    grid-template-columns: 1fr;
+    gap: clamp(24px, 6vw, 34px);
+  }
+  .fr__media {
+    aspect-ratio: 16 / 10; /* shorter on mobile so it isn't a giant square */
+    order: -1; /* lead with the media preview when stacked */
+  }
+}
+
+/* Reduced motion handled globally via MotionConfig in About.jsx */

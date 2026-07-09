@@ -1,0 +1,70 @@
+/* ── Component Tree — ambient environmental UI ────────────── */
+.ctree {
+  position: absolute;
+  top: 22px;
+  right: 26px;
+  width: clamp(160px, 18vw, 210px);
+  height: auto;
+  pointer-events: none; /* never blocks the FallingText hover beneath it */
+  z-index: 3;
+  user-select: none;
+}
+
+.ctree__svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* Connector lines — thin, translucent, Figma-style */
+.ctree__line {
+  fill: none;
+  stroke: rgba(245, 138, 31, 0.22);
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 0.5s ease;
+}
+
+/* "Flow" effect — dashes drift along the lines while active */
+.ctree.is-active .ctree__line--flow {
+  stroke: rgba(245, 138, 31, 0.45);
+  stroke-dasharray: 3 5;
+  animation: ctree-flow 1.4s linear infinite;
+}
+
+@keyframes ctree-flow {
+  to { stroke-dashoffset: -16; }
+}
+
+/* Nodes */
+.ctree__node {
+  transition: filter 0.4s ease;
+}
+
+.ctree__node-dot {
+  /* fill + transform are driven per-frame via rAF; keep transitions off
+     for the proximity response so it tracks the cursor 1:1 */
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Labels — tiny mono, low opacity, uppercase */
+.ctree__label {
+  font-family: monospace;
+  font-size: 6.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  fill: rgba(255, 255, 255, 0.28);
+  transition: fill 0.4s ease;
+}
+
+.ctree__label--root {
+  fill: rgba(245, 138, 31, 0.7);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ctree.is-active .ctree__line--flow {
+    animation: none;
+  }
+}

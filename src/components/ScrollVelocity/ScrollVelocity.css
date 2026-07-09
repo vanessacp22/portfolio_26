@@ -1,0 +1,102 @@
+/* ── ScrollVelocity — ambient environmental typography ─────────
+   Soft, editorial words drifting through the empty canvas to the
+   RIGHT of the browser window and BEHIND the floating phone.
+   Atmosphere, not content. Should almost blend into the background. */
+
+.scroll-velocity {
+  position: absolute;
+
+  /* Vertically centred on the section, occupying the negative space
+     between the browser's right edge and the viewport edge. */
+  top: 50%;
+  left: clamp(440px, 56vw, 770px); /* ≈ browser right edge */
+  right: 0;
+  transform: translateY(-50%);
+
+  display: flex;
+  flex-direction: column;
+  gap: clamp(22px, 4.5vh, 60px); /* generous breathing room between rows */
+
+  /* Layering: background → THIS → phone (z2) → browser (z1).
+     Sits behind the phone so words slip out of sight beneath it,
+     and never overlaps the browser (it's anchored to its right). */
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+
+  overflow: hidden; /* clip the drifting rows at the viewport edge */
+
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Fades fully out in Focused Reading Mode */
+.scroll-velocity--dimmed {
+  opacity: 0;
+}
+
+.scroll-velocity__lane {
+  overflow: hidden; /* each lane clips its own track */
+}
+
+.scroll-velocity__row {
+  white-space: nowrap;
+}
+
+.scroll-velocity__track {
+  display: inline-flex;
+  will-change: transform;
+}
+
+.scroll-velocity__copy {
+  display: inline-flex;
+  align-items: center;
+
+  /* Editorial grotesque — soft weight, never a heavy display face. */
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-weight: 400;
+  font-size: clamp(52px, 6vw, 104px);
+  line-height: 1.1;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+
+  /* Very muted burnt orange at ultra-low opacity — almost background.
+     No outline, no glow, no shadow, no gradient. */
+  color: rgba(214, 120, 56, 0.05);
+  filter: blur(0.6px);
+}
+
+.scroll-velocity__word {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Editorial dot between words — same muted tone, slightly fainter */
+.scroll-velocity__sep {
+  margin: 0 0.5em;
+  color: rgba(214, 120, 56, 0.6); /* relative to the copy's low alpha */
+  font-weight: 300;
+}
+
+/* ── Responsive ──────────────────────────────────────────────
+   Desktop: all rows · Tablet: 2 rows · Mobile: hidden entirely. */
+@media (max-width: 1024px) {
+  .scroll-velocity {
+    left: clamp(360px, 54vw, 620px);
+    gap: clamp(18px, 4vh, 44px);
+  }
+
+  .scroll-velocity__lane--tablet-hide {
+    display: none;
+  }
+
+  .scroll-velocity__copy {
+    font-size: clamp(44px, 6vw, 84px);
+  }
+}
+
+@media (max-width: 640px) {
+  .scroll-velocity {
+    display: none;
+  }
+}

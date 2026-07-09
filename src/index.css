@@ -1,0 +1,870 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #0e0e0e;
+  color: #fff;
+  font-family: monospace;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── App shell ───────────────────────────────────────────── */
+.app {
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-wrapper {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Navbar ─────────────────────────────────────────────── */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 40px;
+  position: relative;
+  z-index: 10;
+}
+
+.navbar__label {
+  font-family: monospace;
+  font-size: 13px;
+  color: #888;
+  letter-spacing: 0.02em;
+}
+
+.navbar__links {
+  display: flex;
+  gap: 8px;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: #ccc;
+  font-family: monospace;
+  font-size: 15px;
+  letter-spacing: 0.01em;
+  transition: color 0.2s;
+}
+
+.nav-link:hover {
+  color: #f58a1f;
+}
+
+/* ── Hero ────────────────────────────────────────────────── */
+.hero {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.hero__dots {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+/* Intro text — top-left */
+.hero__intro {
+  position: absolute;
+  top: 32px;
+  left: 48px;
+  font-family: monospace;
+  font-size: clamp(18px, 2vw, 28px);
+  line-height: 1.4;
+  color: #e8e8e8;
+  margin: 0;
+  z-index: 3;
+}
+
+.hero__intro-underline {
+  display: block;
+  margin-top: 8px;
+  width: 100px;
+  height: 2.5px;
+  background: #f58a1f;
+  border-radius: 2px;
+}
+
+/* Big name — center background */
+.hero__name {
+  font-family: "Anton", sans-serif;
+  font-size: clamp(4.5rem, 20vw, 16rem);
+  color: #f58a1f;
+  margin: 0;
+  line-height: 1;
+  text-transform: uppercase;
+  position: absolute;
+  top: 38%;
+  left: 50%;
+  transform: translate(-50%, -52%) scaleX(1.25);
+  z-index: 1;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* ── Right-side SVG cards ────────────────────────────────── */
+.hero__side-svg {
+  position: absolute;
+  right: clamp(32px, 5vw, 88px);
+  top: 50%;
+  transform: translateY(-50%);
+  width: clamp(180px, 20vw, 280px);
+  height: auto;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Portrait — center */
+.hero__portrait {
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  transform: translate(-50%, -58%);
+  width: clamp(200px, 22vw, 300px);
+  height: clamp(200px, 22vw, 300px);
+  object-fit: cover;
+  object-position: top;
+  border-radius: 50%;
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* Annotation — upper right */
+.hero__annotation-wrap {
+  position: absolute;
+  top: 32px;
+  right: 80px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.hero__annotation {
+  font-family: monospace;
+  font-size: 12px;
+  color: #aaa;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.hero__annotation-arrow {
+  width: 46px;
+  height: 38px;
+  margin-left: 8px;
+  opacity: 0.7;
+}
+
+/* Card deck — overlaps bottom of portrait */
+.hero__role-deck {
+  position: absolute;
+  bottom: 40px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  z-index: 5;
+  pointer-events: auto;
+}
+
+/* Scroll indicator — bottom center */
+.hero__scroll {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  z-index: 6;
+}
+
+.hero__scroll-text {
+  font-family: monospace;
+  font-size: 11px;
+  color: #555;
+  letter-spacing: 0.08em;
+  text-transform: lowercase;
+}
+
+/* ── Role cards (phone-frame style) ─────────────────────── */
+.card-deck {
+  display: flex;
+  gap: 0;
+  align-items: flex-end;
+}
+
+/* Side cards sit flush against the center, no gap */
+.card-deck .role-card:nth-child(1) {
+  z-index: 1;
+  margin-right: -4px;
+}
+
+.card-deck .role-card:nth-child(3) {
+  z-index: 1;
+  margin-left: -4px;
+}
+
+/* Center card — taller, lifted, on top */
+.card-deck .role-card:nth-child(2) {
+  z-index: 3;
+  height: 288px;
+  transform: translateY(-10px);
+  width: 240px;
+}
+
+.role-card {
+  background: #1c1c1c;
+  color: #fff;
+  border-radius: 22px;
+  padding: 16px 20px 14px;
+  width: 210px;
+  height: 248px;
+  display: flex;
+  flex-direction: column;
+  font-family: monospace;
+  /* gradient silver border using padding-box / border-box trick */
+  border: 1px solid transparent;
+  background-clip: padding-box;
+  background-image: linear-gradient(#1c1c1c, #1c1c1c);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.55),
+    0 0 0 1.5px transparent;
+  /* layered background for border trick */
+  background:
+    linear-gradient(#1c1c1c, #1c1c1c) padding-box,
+    linear-gradient(
+      160deg,
+      #555 0%,
+      #c8c8c8 28%,
+      #e8e8e8 42%,
+      #bbb 55%,
+      #666 70%,
+      #d0d0d0 88%,
+      #555 100%
+    ) border-box;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  position: relative;
+  overflow: hidden;
+  cursor: default;
+}
+
+/* Glisten sweep — diagonal light stripe that slides on hover */
+.role-card::before {
+  content: '';
+  position: absolute;
+  top: -60%;
+  left: -80%;
+  width: 55%;
+  height: 220%;
+  background: linear-gradient(
+    105deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.13) 50%,
+    transparent 80%
+  );
+  transform: skewX(-15deg);
+  transition: left 0.6s ease;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.role-card:hover::before {
+  left: 130%;
+}
+
+.role-card:hover {
+  box-shadow:
+    0 36px 90px rgba(0, 0, 0, 0.7),
+    0 0 24px rgba(200, 200, 200, 0.06);
+}
+
+.role-card__number {
+  color: #f58a1f;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  margin-bottom: 6px;
+}
+
+.role-card__title {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0 0 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+}
+
+.role-card__tagline {
+  color: #888;
+  font-size: 11px;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.role-card__preview {
+  flex: 1;
+  margin-top: 10px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%);
+  min-height: 90px;
+  overflow: hidden;
+  position: relative;
+}
+
+.role-card__preview-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  border-radius: 10px;
+}
+
+.role-card__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 10px;
+}
+
+.pill {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 9px;
+  font-family: monospace;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #888;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  white-space: nowrap;
+}
+
+/* ── Mobile ──────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .navbar {
+    padding: 16px 20px;
+  }
+
+  .navbar__label {
+    display: none;
+  }
+
+  .navbar__links {
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+
+  .nav-link {
+    font-size: 12px;
+  }
+
+  .hero__intro {
+    top: 20px;
+    left: 20px;
+    font-size: 14px;
+  }
+
+  .hero__annotation-wrap {
+    display: none;
+  }
+
+  .hero__name {
+    font-size: clamp(3.5rem, 22vw, 6rem);
+  }
+
+  .hero__portrait {
+    width: clamp(120px, 36vw, 180px);
+    height: clamp(120px, 36vw, 180px);
+  }
+
+  .card-deck {
+    gap: 0;
+    transform: scale(0.78);
+    transform-origin: center bottom;
+  }
+
+  .hero__role-deck {
+    bottom: 16px;
+  }
+}
+
+/* ── About section ───────────────────────────────────────── */
+.about {
+  display: flex;
+  align-items: center;
+  padding: clamp(60px, 8vh, 100px) 0 clamp(60px, 8vh, 100px) clamp(32px, 4vw, 60px);
+  background: #0e0e0e;
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  transition: padding 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ── Focused Reading Mode ─────────────────────────────────────
+   The browser expands toward the centre of the viewport while the
+   phone + ambient typography recede. Apple/Linear-style easing. */
+.about--focus {
+  justify-content: center;
+  padding-left: clamp(20px, 5vw, 80px);
+  padding-right: clamp(20px, 5vw, 80px);
+}
+
+.about--focus .browser-mockup {
+  flex-basis: min(880px, 94vw);
+}
+
+/* The interior becomes a contained, scrollable reading pane. Padding is
+   handed to FocusReader so its cream "page" fills edge-to-edge. */
+.browser-mockup--focus .browser-mockup__screen {
+  max-height: min(78vh, 760px);
+  padding: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(245, 138, 31, 0.4) transparent;
+}
+
+.browser-mockup--focus .browser-mockup__screen::-webkit-scrollbar {
+  width: 8px;
+}
+.browser-mockup--focus .browser-mockup__screen::-webkit-scrollbar-thumb {
+  background: rgba(245, 138, 31, 0.35);
+  border-radius: 4px;
+}
+
+/* Landing interior wrapper — preserves the original flex column layout */
+.browser-mockup__landing {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex: 1;
+  min-height: inherit;
+}
+
+/* Text labels shared */
+.about__label {
+  font-family: monospace;
+  font-size: 12px;
+  color: #f58a1f;
+  letter-spacing: 0.06em;
+  display: block;
+  margin-bottom: 16px;
+}
+
+.about__heading {
+  font-family: "Anton", sans-serif;
+  font-size: clamp(1.6rem, 2.6vw, 2.8rem);
+  color: #fff;
+  margin: 0 0 18px;
+  line-height: 1.1;
+}
+
+.about__body {
+  font-family: monospace;
+  font-size: 13px;
+  color: #777;
+  line-height: 1.85;
+  margin: 0 0 28px;
+}
+
+.about__stats {
+  display: flex;
+  gap: 28px;
+}
+
+.about__stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.about__stat-number {
+  font-family: "Anton", sans-serif;
+  font-size: 1.8rem;
+  color: #f58a1f;
+  line-height: 1;
+}
+
+.about__stat-label {
+  font-family: monospace;
+  font-size: 10px;
+  color: #444;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* ── Browser mockup ──────────────────────────────────────── */
+.browser-mockup {
+  flex: 0 0 clamp(460px, 56vw, 740px);
+  display: flex;
+  flex-direction: column;
+  background: #181818;
+  border-radius: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+  /* default glow origin (overridden by JS via --glow-x / --glow-y) */
+  --glow-x: 50%;
+  --glow-y: 50%;
+  /* Only flex-basis is transitioned here — the rAF tilt owns transform/
+     box-shadow, so they must stay out of this list to avoid lag. */
+  transition: flex-basis 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Border glow — a thin ring that brightens near the cursor */
+.browser-mockup::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: radial-gradient(
+    220px circle at var(--glow-x) var(--glow-y),
+    rgba(245, 138, 31, 0.55),
+    rgba(255, 255, 255, 0.18) 38%,
+    transparent 68%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  pointer-events: none;
+  z-index: 6;
+}
+
+/* Ambient interior glow — very soft warm light following the cursor */
+.browser-mockup::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    460px circle at var(--glow-x) var(--glow-y),
+    rgba(245, 138, 31, 0.05),
+    transparent 55%
+  );
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.browser-mockup:hover::before,
+.browser-mockup:hover::after {
+  opacity: 1;
+}
+
+/* Keep real content above the ambient glow layer */
+.browser-mockup__bar,
+.browser-mockup__screen {
+  position: relative;
+  z-index: 2;
+}
+
+.browser-mockup__bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: #141414;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  flex-shrink: 0;
+}
+
+.browser-mockup__dots {
+  display: flex;
+  gap: 6px;
+}
+
+.bmock-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: block;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+.bmock-dot--red    { background: #ff5f57; }
+.bmock-dot--yellow { background: #febc2e; }
+.bmock-dot--green  { background: #28c840; }
+
+/* Yellow dot as the focus-mode toggle button */
+.bmock-dot--btn {
+  padding: 0;
+  border: none;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: transform 0.18s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+.bmock-dot--btn:hover {
+  filter: saturate(1.2) brightness(1.12);
+  box-shadow: 0 0 8px rgba(254, 188, 46, 0.6);
+}
+.bmock-dot--btn:active {
+  transform: scale(0.82); /* depresses on click */
+}
+.bmock-dot--btn:focus-visible {
+  outline: 2px solid rgba(254, 188, 46, 0.8);
+  outline-offset: 2px;
+}
+.bmock-dot--btn.is-active {
+  box-shadow: 0 0 0 2px rgba(254, 188, 46, 0.35), 0 0 10px rgba(254, 188, 46, 0.7);
+}
+
+/* Buttons react together on hover, brightening + lifting slightly */
+.browser-mockup__dots--hover .bmock-dot {
+  transform: scale(1.12);
+  filter: saturate(1.2) brightness(1.1);
+}
+
+.browser-mockup__dots--hover .bmock-dot--red    { box-shadow: 0 0 8px rgba(255, 95, 87, 0.6); }
+.browser-mockup__dots--hover .bmock-dot--yellow { box-shadow: 0 0 8px rgba(254, 188, 46, 0.6); }
+.browser-mockup__dots--hover .bmock-dot--green  { box-shadow: 0 0 8px rgba(40, 200, 64, 0.6); }
+
+.browser-mockup__url {
+  flex: 1;
+  background: #0e0e0e;
+  border-radius: 6px;
+  padding: 5px 12px;
+  font-family: monospace;
+  font-size: 11px;
+  color: #444;
+  text-align: center;
+  overflow: hidden;
+}
+
+.browser-mockup__url-text {
+  display: inline-block;
+  animation: url-fade 0.4s ease;
+}
+
+@keyframes url-fade {
+  from { opacity: 0; transform: translateY(2px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Reduced motion — keep the gentle glow/color cues, drop all movement */
+@media (prefers-reduced-motion: reduce) {
+  .browser-mockup {
+    transform: none !important;
+  }
+  .browser-mockup__url-text {
+    animation: none;
+  }
+  .browser-mockup__dots--hover .bmock-dot {
+    transform: none;
+  }
+  /* Focus-mode reshape still happens, but instantly (no sliding) */
+  .about,
+  .browser-mockup,
+  .phone-mockup {
+    transition: none !important;
+  }
+}
+
+.browser-mockup__screen {
+  padding: 24px 28px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex: 1;
+  min-height: clamp(360px, 48vh, 520px);
+}
+
+.browser-mockup__header {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.browser-mockup__ft-area {
+  flex: 1;
+  min-height: 260px;
+  height: 260px;
+  width: 62%;          /* left column — leaves the right for the component tree */
+  position: relative;
+}
+
+.browser-mockup__ft-area .falling-text-container {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+}
+
+/* ── iPhone mockup ───────────────────────────────────────── */
+.phone-mockup {
+  width: clamp(168px, 14.4vw, 210px);
+  height: clamp(336px, 31vw, 456px);
+  background: #141414;
+  border-radius: 40px;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.8),
+              inset 0 0 0 1px rgba(0, 0, 0, 0.5);
+  padding: 14px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  position: absolute;
+  bottom: clamp(32px, 5vh, 64px);
+  right: clamp(180px, 22vw, 320px);
+  z-index: 2;
+  transition: opacity 0.5s ease,
+              transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Softly slides + fades away in Focused Reading Mode */
+.phone-mockup--hidden {
+  opacity: 0;
+  transform: translateX(48px) scale(0.96);
+  pointer-events: none;
+}
+
+/* Side hardware buttons — brushed-metal pills that protrude from the rim */
+.phone-mockup__btn {
+  position: absolute;
+  width: 3px;
+  background: linear-gradient(180deg,
+    rgba(255, 255, 255, 0.45),
+    rgba(255, 255, 255, 0.82) 50%,
+    rgba(255, 255, 255, 0.45));
+  box-shadow: -1px 0 1.5px rgba(0, 0, 0, 0.45);
+}
+/* Left edge — mute switch + volume up/down */
+.phone-mockup__btn--mute {
+  left: -3px;
+  top: 17%;
+  height: 4.5%;
+  border-radius: 2px 0 0 2px;
+}
+.phone-mockup__btn--vol-up {
+  left: -3px;
+  top: 26%;
+  height: 9%;
+  border-radius: 2px 0 0 2px;
+}
+.phone-mockup__btn--vol-down {
+  left: -3px;
+  top: 37%;
+  height: 9%;
+  border-radius: 2px 0 0 2px;
+}
+/* Right edge — side/power button */
+.phone-mockup__btn--power {
+  right: -3px;
+  top: 31%;
+  height: 13%;
+  border-radius: 0 2px 2px 0;
+  box-shadow: 1px 0 1.5px rgba(0, 0, 0, 0.45);
+}
+
+.phone-mockup__island {
+  width: 54px;
+  height: 16px;
+  background: #000;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.phone-mockup__screen {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  background: #0c0c0c;
+  border-radius: 28px;
+  padding: 12px 10px;
+  /* Fits without scroll at desktop; scrolls silently if the phone
+     shrinks on smaller viewports so no content is ever inaccessible. */
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.phone-mockup__screen::-webkit-scrollbar {
+  display: none;
+}
+
+/* ── Phone screen UI ─────────────────────────────────────── */
+.pmock__status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.pmock__time {
+  font-family: monospace;
+  font-size: 10px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.02em;
+}
+
+.pmock__status-icons {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.pmock__battery {
+  width: 18px;
+  height: 9px;
+  border: 1px solid rgba(255,255,255,0.6);
+  border-radius: 2px;
+  padding: 1.5px;
+  position: relative;
+}
+
+.pmock__battery::after {
+  content: '';
+  position: absolute;
+  right: -4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2px;
+  height: 4px;
+  background: rgba(255,255,255,0.5);
+  border-radius: 0 1px 1px 0;
+}
+
+.pmock__battery-fill {
+  width: 75%;
+  height: 100%;
+  background: #fff;
+  border-radius: 1px;
+}
+
+/* ── Tag ─────────────────────────────────────────────────── */
+.tag {
+  display: inline-block;
+  padding: 4px 12px;
+  border: 1px solid #444;
+  border-radius: 999px;
+  font-size: 11px;
+  font-family: monospace;
+  text-transform: uppercase;
+  color: #aaa;
+}
