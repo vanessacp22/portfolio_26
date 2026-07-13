@@ -1,0 +1,564 @@
+/* ── Selected Work — an aisle of collectible editorial covers ───── */
+.sw {
+  --beige: #d8c3a1;          /* warm editorial gold for numbers + labels */
+  --beige-dim: #a99b81;
+  --ink: #f3efe8;            /* bright soft-white for headlines */
+  --ink-soft: #cfc9c2;       /* readable body over imagery */
+  --hair: rgba(255, 255, 255, 0.09);
+
+  position: relative;
+  background: #090909;
+  color: var(--ink);
+  border-top: 1px solid var(--hair);
+  padding: clamp(64px, 10vh, 128px) clamp(20px, 5vw, 72px) clamp(48px, 7vh, 88px);
+  overflow: hidden;
+}
+
+.sw__inner {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+}
+
+/* ── Header — asymmetric + spacious ─────────────────────────────── */
+.sw__header {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: clamp(28px, 5vw, 80px);
+  align-items: start;
+}
+
+.sw__eyebrow {
+  display: block;
+  font-family: monospace;
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--beige);
+  margin-bottom: clamp(14px, 1.6vw, 20px);
+}
+
+.sw__title {
+  margin: 0;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(3rem, 8vw, 7rem);
+  line-height: 0.9;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.sw__title span {
+  display: block;
+}
+
+.sw__lede {
+  margin: clamp(16px, 2vw, 24px) 0 0;
+  max-width: 40ch;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-weight: 300;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+.sw__head-aside {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  padding-top: clamp(6px, 1vw, 14px);
+}
+
+.sw__note {
+  margin: 0;
+  max-width: 34ch;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-weight: 300;
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--ink-soft);
+}
+
+.sw__all {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: clamp(28px, 4vw, 52px);
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(216, 195, 161, 0.35);
+  font-family: monospace;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--beige);
+  text-decoration: none;
+  transition: border-color 0.4s ease, color 0.4s ease;
+}
+.sw__all:hover {
+  border-color: var(--beige);
+  color: var(--ink);
+}
+
+.sw-arrow {
+  width: 26px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.sw__all:hover .sw-arrow {
+  transform: translateX(5px);
+}
+
+/* ── Filters — refined editorial navigation, not chips ──────────── */
+.sw__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(20px, 3vw, 44px);
+  align-items: center;
+  margin: clamp(44px, 6vw, 76px) 0 clamp(40px, 5vw, 60px);
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--hair);
+}
+
+.sw__filter {
+  position: relative;
+  padding: 0 0 4px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-family: monospace;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--beige-dim);
+  transition: color 0.35s ease;
+}
+.sw__filter::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--beige);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.sw__filter:hover {
+  color: var(--ink-soft);
+}
+.sw__filter.is-active {
+  color: var(--beige);
+}
+.sw__filter.is-active::after {
+  transform: scaleX(1);
+}
+.sw__filter:focus-visible {
+  outline: 2px solid rgba(216, 195, 161, 0.7);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+/* ── The composed cover stack ───────────────────────────────────── */
+/* The stage holds the camera; the plane is the tilted board itself.
+   Every cover lives inside this one 3D space, so they share a single
+   vanishing point — left covers come forward, right covers recede. */
+.sw__stage {
+  perspective: 1900px;
+  perspective-origin: 36% 38%;
+  padding: clamp(20px, 3vw, 48px) 0 clamp(40px, 6vw, 90px);
+}
+.sw__plane {
+  transform-style: preserve-3d;
+  transform: rotateX(6deg) rotateY(19deg) rotateZ(-1.4deg);
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sw__grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(20px, 2.6vw, 44px);
+  transform-style: preserve-3d;
+}
+
+.sw__slot {
+  min-width: 0;
+  position: relative;
+  transform-style: preserve-3d;
+}
+/* Back row sits underneath */
+.sw__slot:nth-child(1),
+.sw__slot:nth-child(2),
+.sw__slot:nth-child(3) { z-index: 1; }
+
+/* Foreground row lifts up and lays on top of the back row, angled */
+.sw__slot:nth-child(4),
+.sw__slot:nth-child(5),
+.sw__slot:nth-child(6) { z-index: 3; }
+.sw__slot:nth-child(4) { margin-top: clamp(-112px, -6.4vw, -72px); }
+.sw__slot:nth-child(5) { margin-top: clamp(-96px, -5.6vw, -60px); }
+.sw__slot:nth-child(6) { margin-top: clamp(-116px, -6.8vw, -76px); }
+
+/* A hovered/focused cover rises above the whole stack */
+.sw__slot:hover,
+.sw__slot:focus-within { z-index: 6; }
+
+/* ── A single magazine cover ────────────────────────────────────── */
+.sw-cover {
+  /* Depth is carried by translateZ within the tilted plane. --tz pushes
+     a cover toward the camera; the plane supplies the shared perspective. */
+  --rot: 0deg;
+  --ty: 0px;
+  --tz: 0px;
+  --ry: 0deg;
+
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 5;
+  border-radius: 6px;
+  overflow: hidden;
+  text-decoration: none;
+  transform-style: preserve-3d;
+  transform-origin: center center;
+  transform: translate3d(0, var(--ty), var(--tz)) rotateY(var(--ry)) rotateZ(var(--rot));
+  box-shadow:
+    34px 48px 72px -34px rgba(0, 0, 0, 0.85),
+    12px 18px 34px -16px rgba(0, 0, 0, 0.72);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 0.5s ease;
+  will-change: transform;
+}
+
+/* Per-slot resting tilt/position — quiet variation, no scrapbook chaos */
+/* Quiet organic variation within the shared plane */
+.sw__slot:nth-child(1) .sw-cover { --rot: -0.6deg; }
+.sw__slot:nth-child(2) .sw-cover { --rot: 0.4deg; }
+.sw__slot:nth-child(3) .sw-cover { --rot: 1deg; }
+
+/* Foreground row floats forward off the board — real depth, sits on top */
+.sw__slot:nth-child(4) .sw-cover,
+.sw__slot:nth-child(5) .sw-cover,
+.sw__slot:nth-child(6) .sw-cover { --tz: clamp(44px, 4.4vw, 76px); }
+.sw__slot:nth-child(4) .sw-cover { --rot: -0.8deg; }
+.sw__slot:nth-child(5) .sw-cover { --rot: 0.5deg; --ty: 14px; }
+.sw__slot:nth-child(6) .sw-cover { --rot: 1.2deg; }
+
+/* Spine / edge depth — a soft printed-cover edge on the left */
+.sw-cover::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background:
+    linear-gradient(270deg, rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0) 6%),
+    linear-gradient(270deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0) 2.5%);
+}
+
+/* Cover artwork (CSS-composed base) */
+.sw-cover--pycanvas  { background: radial-gradient(130% 90% at 46% 22%, #201e1c 0%, #0c0b0a 68%); }
+.sw-cover--warehouse { background: radial-gradient(130% 95% at 60% 34%, #3b2a17 0%, #120c07 70%); }
+.sw-cover--cohort    { background: radial-gradient(130% 95% at 66% 30%, #2b2242 0%, #0e0b17 70%); }
+.sw-cover--xarm      { background: radial-gradient(130% 95% at 44% 58%, #182a1c 0%, #080d0a 70%); }
+.sw-cover--bodyrok   {
+  background:
+    repeating-linear-gradient(102deg, rgba(216, 195, 161, 0.06) 0 3px, transparent 3px 26px),
+    linear-gradient(102deg, #0e0b09 0%, #2c2115 46%, #0e0b09 100%);
+}
+.sw-cover--amenti    {
+  background:
+    radial-gradient(46% 34% at 62% 40%, rgba(216, 169, 90, 0.55) 0%, rgba(24, 44, 48, 0.25) 46%, transparent 66%),
+    radial-gradient(130% 100% at 50% 60%, #12211f 0%, #070b0c 72%);
+}
+
+/* Optional real photograph, lazy-loaded over the CSS art */
+.sw-cover__img {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.02);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.sw-cover:hover .sw-cover__img,
+.sw-cover:focus-visible .sw-cover__img {
+  transform: scale(1.05);
+}
+
+/* Readability scrim — keeps text defined, never hazy */
+.sw-cover__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.34) 0%,
+    rgba(0, 0, 0, 0.05) 24%,
+    rgba(0, 0, 0, 0.18) 52%,
+    rgba(0, 0, 0, 0.68) 82%,
+    rgba(0, 0, 0, 0.9) 100%
+  );
+}
+
+/* Restrained border */
+.sw-cover__frame {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: inherit;
+}
+
+/* Cover content */
+.sw-cover__inner {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  /* Extra bottom room lifts the text off the edge, leaving a lower band
+     for the foreground row to overlap without ever covering the copy. */
+  padding: clamp(20px, 2vw, 30px) clamp(20px, 2vw, 30px) clamp(56px, 7vw, 92px);
+}
+
+.sw-cover__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.sw-cover__num {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(2.4rem, 3.4vw, 3.4rem);
+  line-height: 0.8;
+  color: var(--beige);
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55);
+}
+
+.sw-cover__cat {
+  font-family: monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.15em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  text-align: right;
+  color: var(--beige);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.7);
+}
+
+.sw-cover__foot {
+  display: flex;
+  flex-direction: column;
+}
+
+.sw-cover__title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+  line-height: 1.04;
+  color: var(--ink);
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.6);
+}
+
+.sw-cover__rule {
+  width: 34px;
+  height: 1px;
+  margin: clamp(12px, 1.4vw, 16px) 0;
+  background: rgba(216, 195, 161, 0.6);
+}
+
+.sw-cover__desc {
+  max-width: 30ch;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-weight: 300;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.7);
+}
+
+.sw-cover__view {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: clamp(14px, 1.8vw, 20px);
+  font-family: monospace;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--beige);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.sw-cover__view .sw-arrow {
+  width: 20px;
+}
+
+/* ── Hover / focus — lift, straighten, sharpen ──────────────────── */
+.sw-cover:hover,
+.sw-cover:focus-visible {
+  z-index: 5;
+  box-shadow:
+    44px 68px 96px -40px rgba(0, 0, 0, 0.9),
+    16px 26px 42px -18px rgba(0, 0, 0, 0.76);
+}
+/* The depth-pop is genuine motion — only for users who allow it. */
+@media (prefers-reduced-motion: no-preference) {
+  .sw-cover:hover,
+  .sw-cover:focus-visible {
+    --tz: clamp(96px, 9vw, 150px);
+    --ty: -16px;
+    --ry: -12deg;   /* counters the +19° plane → straightens toward the viewer */
+    --rot: 0deg;
+  }
+}
+.sw-cover:hover .sw-cover__view,
+.sw-cover:focus-visible .sw-cover__view {
+  opacity: 1;
+  transform: translateY(0);
+}
+.sw-cover:focus-visible {
+  outline: 2px solid var(--beige);
+  outline-offset: 4px;
+}
+
+/* Neighbouring covers dim very slightly */
+.sw__grid:hover .sw-cover {
+  opacity: 0.78;
+}
+.sw__grid .sw-cover:hover,
+.sw__grid .sw-cover:focus-visible {
+  opacity: 1;
+}
+
+/* ── Outro strip ────────────────────────────────────────────────── */
+.sw__outro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: clamp(28px, 4vw, 48px);
+  padding-top: clamp(20px, 2.5vw, 28px);
+  border-top: 1px solid var(--hair);
+  font-family: monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--beige-dim);
+}
+.sw__outro-count {
+  color: var(--beige);
+}
+
+/* ── Tablet — reduce overlap, 2 covers per row ──────────────────── */
+@media (max-width: 980px) {
+  .sw__header {
+    grid-template-columns: 1fr;
+    gap: clamp(24px, 5vw, 40px);
+  }
+  .sw__head-aside {
+    align-items: flex-start;
+    text-align: left;
+  }
+  .sw__all {
+    margin-top: clamp(20px, 4vw, 32px);
+  }
+  .sw__stage { perspective: 1500px; perspective-origin: 42% 42%; }
+  .sw__plane { transform: rotateX(4deg) rotateY(13deg) rotateZ(-1deg); }
+  .sw__grid { grid-template-columns: repeat(2, 1fr); }
+  /* Gentler two-column plane, no overlap */
+  .sw__slot:nth-child(n) { margin-top: 0; }
+  .sw__slot:nth-child(n) .sw-cover  { --tz: 0px; --rot: 0deg; --ty: 0px; }
+  .sw__slot:nth-child(even) .sw-cover { --ty: 12px; }
+}
+
+/* ── Mobile — horizontal cover carousel ─────────────────────────── */
+@media (max-width: 680px) {
+  .sw {
+    padding: clamp(56px, 12vw, 88px) 0 clamp(40px, 10vw, 64px);
+  }
+  .sw__inner {
+    padding-inline: clamp(20px, 6vw, 32px);
+  }
+  .sw__title {
+    font-size: clamp(2.8rem, 17vw, 5rem);
+  }
+
+  /* Filters stay on one horizontally scrollable line */
+  .sw__filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-inline: calc(-1 * clamp(20px, 6vw, 32px));
+    padding-inline: clamp(20px, 6vw, 32px);
+  }
+  .sw__filters::-webkit-scrollbar { display: none; }
+  .sw__filter { white-space: nowrap; flex: 0 0 auto; }
+
+  /* Flatten the board — the carousel reads straight-on */
+  .sw__stage { perspective: none; padding: 8px 0; }
+  .sw__plane { transform: none; }
+
+  /* One full cover + a peek of the next */
+  .sw__grid {
+    display: flex;
+    grid-template-columns: none;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    margin-inline: calc(-1 * clamp(20px, 6vw, 32px));
+    padding: 8px clamp(20px, 6vw, 32px) 20px;
+  }
+  .sw__grid::-webkit-scrollbar { display: none; }
+  .sw__slot {
+    flex: 0 0 80%;
+    scroll-snap-align: center;
+    margin-top: 0 !important;
+  }
+  .sw-cover {
+    --rot: 0deg !important;
+    --ty: 0px !important;
+    --ry: 0deg !important;
+    --tz: 0px !important;
+  }
+  .sw__outro-left,
+  .sw__outro-right { display: none; }
+  .sw__outro { justify-content: center; }
+}
+
+/* ── Reduced motion — keep quiet fades, drop movement + tilt ────── */
+@media (prefers-reduced-motion: reduce) {
+  /* The tilted 3D board is a STATIC transform — nothing animates — so it
+     stays for reduced-motion users too. We only drop the transitions and
+     the hover depth-pop (handled above via no-preference) so nothing moves. */
+  .sw__plane { transition: none; }
+  .sw-cover,
+  .sw-cover__img,
+  .sw-cover__view,
+  .sw-arrow {
+    transition: opacity 0.3s ease;
+  }
+  .sw-cover:hover .sw-cover__view,
+  .sw-cover:focus-visible .sw-cover__view {
+    transform: none;
+  }
+}

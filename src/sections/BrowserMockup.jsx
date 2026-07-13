@@ -140,6 +140,27 @@ function BrowserMockup({ children, focus = false, onToggleFocus }) {
         </div>
       </div>
 
+      {/* Signifiers — cue the two interactions, then step aside in reading mode */}
+      {!focus && (
+        <>
+          <span className="bmock-cue bmock-cue--click" aria-hidden="true">
+            <svg className="bmock-cue__arrow bmock-cue__arrow--left" viewBox="0 0 44 20" fill="none">
+              <path d="M42 10 H9" stroke="#febc2e" strokeWidth="2.4" strokeLinecap="round" />
+              <path d="M16 4 L8 10 L16 16" stroke="#febc2e" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            <span className="bmock-cue__note">click for reading mode</span>
+          </span>
+
+          <span className="bmock-cue bmock-cue--hover" aria-hidden="true">
+            <svg className="bmock-cue__arrow bmock-cue__arrow--up" viewBox="0 0 54 60" fill="none">
+              <path d="M46 54 C 42 30, 28 12, 8 8" stroke="#f58a1f" strokeWidth="2.4" strokeLinecap="round" />
+              <path d="M6 18 L7 7 L18 10" stroke="#f58a1f" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            <span className="bmock-cue__note">psst — hover the words</span>
+          </span>
+        </>
+      )}
+
       {children}
     </div>
   );

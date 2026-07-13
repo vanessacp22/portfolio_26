@@ -9,10 +9,12 @@ function RoleCard({ number, title, tagline, tags = [], previewImage }) {
           <img src={previewImage} alt="" className="role-card__preview-img" />
         )}
       </div>
-      <div className="role-card__pills">
-        {tags.map((tag) => (
-          <span key={tag} className="pill">{tag}</span>
-        ))}
+      <div className="role-card__foot">
+        <div className="role-card__pills">
+          {tags.map((tag) => (
+            <span key={tag} className="pill">{tag}</span>
+          ))}
+        </div>
       </div>
     </div>
   );

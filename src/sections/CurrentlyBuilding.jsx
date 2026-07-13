@@ -1,3 +1,4 @@
+import pycanvasSkulpt from '../assets/pycanvas-skulpt.jpg';
 import './CurrentlyBuilding.css';
 
 /* ────────────────────────────────────────────────────────────
@@ -22,6 +23,7 @@ const CODE = [
 function PyCanvasPreview() {
   return (
     <div className="cb-prev cb-prev--code">
+      <img className="cb-prev__bg" src={pycanvasSkulpt} alt="" aria-hidden="true" />
       <div className="cb-code">
         {CODE.map((ln, i) => (
           <div className="cb-code__row" key={i}>

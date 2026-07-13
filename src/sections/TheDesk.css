@@ -1,0 +1,440 @@
+/* ────────────────────────────────────────────────────────────
+ * TheDesk — "06 / The Workspace"
+ * Dark, warm, editorial. The photograph carries the section; the
+ * UI is minimal overlay. Only opacity + transform animate.
+ * ──────────────────────────────────────────────────────────── */
+
+.desk {
+  --beige: #d8c3a1;
+  --beige-dim: #a99b81;
+  --ink: #f3efe8;
+  --ink-soft: #cfc9c2;
+  --accent: #f58a1f;
+
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background: #060504; /* the room begins as near-black */
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* The scene owns the aspect of the photo, capped to the viewport. */
+.desk__scene {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  will-change: opacity, transform;
+}
+
+.desk__plate {
+  position: absolute;
+  /* bleed a few px past the edges so parallax never reveals a seam */
+  inset: -18px;
+  will-change: transform;
+}
+
+.desk__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* ── Ambient light — breathing, never demanding ─────────────── */
+.desk__amb {
+  position: absolute;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  will-change: opacity, transform;
+}
+.desk__amb--lamp {
+  top: 6%;
+  right: 6%;
+  width: 34%;
+  height: 46%;
+  background: radial-gradient(
+    closest-side,
+    rgba(255, 176, 92, 0.28),
+    rgba(255, 176, 92, 0.06) 55%,
+    transparent 75%
+  );
+  animation: desk-breathe 7.5s ease-in-out infinite;
+}
+.desk__amb--monitor {
+  top: 16%;
+  right: 14%;
+  width: 22%;
+  height: 22%;
+  background: radial-gradient(
+    closest-side,
+    rgba(150, 180, 210, 0.16),
+    transparent 70%
+  );
+  animation: desk-breathe 9s ease-in-out infinite 1.2s;
+}
+.desk__amb--window {
+  top: 0;
+  right: 0;
+  width: 42%;
+  height: 40%;
+  background: radial-gradient(
+    60% 60% at 70% 30%,
+    rgba(120, 150, 200, 0.1),
+    transparent 70%
+  );
+  animation: desk-flicker 6s steps(12, end) infinite;
+}
+
+@keyframes desk-breathe {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 0.9; }
+}
+@keyframes desk-flicker {
+  0%, 100% { opacity: 0.75; }
+  42% { opacity: 0.9; }
+  46% { opacity: 0.7; }
+  58% { opacity: 0.95; }
+  62% { opacity: 0.8; }
+}
+
+/* ── Drifting dust motes ────────────────────────────────────── */
+.desk__dust {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+.desk__dust i {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: rgba(255, 224, 180, 0.5);
+  filter: blur(0.3px);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+.desk__dust i:nth-child(1) { left: 30%; top: 60%; animation: desk-drift 22s ease-in-out infinite; }
+.desk__dust i:nth-child(2) { left: 62%; top: 45%; animation: desk-drift 28s ease-in-out infinite 6s; }
+.desk__dust i:nth-child(3) { left: 48%; top: 72%; animation: desk-drift 25s ease-in-out infinite 12s; }
+.desk__dust i:nth-child(4) { left: 78%; top: 66%; animation: desk-drift 30s ease-in-out infinite 3s; }
+
+@keyframes desk-drift {
+  0%   { transform: translate(0, 0); opacity: 0; }
+  15%  { opacity: 0.7; }
+  50%  { transform: translate(-14px, -46px); opacity: 0.5; }
+  85%  { opacity: 0.6; }
+  100% { transform: translate(10px, -92px); opacity: 0; }
+}
+
+/* Soft foreground vignette to seat the eye in the room */
+.desk__vignette {
+  position: absolute;
+  inset: -18px;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 90% at 50% 40%, transparent 55%, rgba(0, 0, 0, 0.55) 100%),
+    linear-gradient(
+      to right,
+      rgba(0, 0, 0, 0.78) 0%,
+      rgba(0, 0, 0, 0.55) 24%,
+      rgba(0, 0, 0, 0.2) 40%,
+      transparent 52%
+    );
+  will-change: transform;
+}
+
+/* ── Hotspots ───────────────────────────────────────────────── */
+.desk__spots {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+}
+.desk-spot {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--r);
+  height: var(--r);
+  min-width: 44px;
+  min-height: 44px;
+  transform: translate(-50%, -50%);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  border-radius: 50%;
+  color: var(--ink);
+}
+.desk-spot:focus { outline: none; }
+
+/* Local warm brighten — a cheap masked glow, not a filter */
+.desk-spot__glow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 260%;
+  height: 260%;
+  transform: translate(-50%, -50%) scale(0.6);
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgba(255, 190, 120, 0.34),
+    rgba(255, 190, 120, 0.1) 45%,
+    transparent 72%
+  );
+  mix-blend-mode: screen;
+  opacity: 0;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  pointer-events: none;
+}
+.desk-spot.is-active .desk-spot__glow,
+.desk-spot:hover .desk-spot__glow {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* The circular "+" marker */
+.desk-spot__mark {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 30px;
+  height: 30px;
+  transform: translate(-50%, -50%) scale(0.7);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(20, 17, 14, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  backdrop-filter: blur(2px);
+  opacity: 0;
+  transition: opacity 0.4s ease, transform 0.4s ease, border-color 0.4s ease;
+  pointer-events: none;
+}
+.desk-spot__mark svg {
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+.desk-spot.is-active .desk-spot__mark,
+.desk-spot:hover .desk-spot__mark,
+.desk-spot:focus-visible .desk-spot__mark {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+  border-color: rgba(245, 138, 31, 0.85);
+}
+
+/* CTA nudge: gently reveal every marker for a moment */
+.desk__spots.is-hinting .desk-spot__mark {
+  opacity: 0.85;
+  transform: translate(-50%, -50%) scale(1);
+  animation: desk-pulse 1.3s ease-in-out 2;
+}
+@keyframes desk-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(245, 138, 31, 0); }
+  50% { box-shadow: 0 0 0 6px rgba(245, 138, 31, 0.18); }
+}
+
+/* ── Floating note ──────────────────────────────────────────── */
+.desk-card {
+  position: absolute;
+  z-index: 4;
+  width: max-content;
+  max-width: 264px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 18px;
+  text-align: left;
+  border-radius: 14px;
+  background: rgba(18, 15, 12, 0.72);
+  border: 1px solid rgba(216, 195, 161, 0.18);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(10px) saturate(1.1);
+  cursor: default;
+  will-change: transform, opacity;
+}
+/* opens on the requested side of the object */
+.desk-card--top    { left: 50%; bottom: calc(50% + 26px); translate: -50% 0; }
+.desk-card--left   { right: calc(50% + 26px); top: 50%; translate: 0 -50%; }
+.desk-card--right  { left: calc(50% + 26px); top: 50%; translate: 0 -50%; }
+.desk-card--bottom { left: 50%; top: calc(50% + 26px); translate: -50% 0; }
+
+.desk-card__title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--ink);
+  letter-spacing: 0.01em;
+}
+.desk-card__body {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-weight: 300;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+.desk-card__cta {
+  margin-top: 2px;
+  font-family: monospace;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+
+/* ── Left editorial overlay ─────────────────────────────────── */
+.desk__overlay {
+  position: absolute;
+  z-index: 5;
+  left: clamp(24px, 5vw, 72px);
+  top: 50%;
+  transform: translateY(-50%);
+  max-width: min(46vw, 520px);
+  pointer-events: none;
+}
+.desk__overlay > * { pointer-events: auto; }
+
+.desk__eyebrow {
+  display: block;
+  font-family: monospace;
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--beige);
+}
+.desk__title {
+  margin: clamp(14px, 1.8vw, 22px) 0 0;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(2.8rem, 7vw, 6rem);
+  line-height: 0.94;
+  letter-spacing: 0.005em;
+  color: var(--ink);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85), 0 2px 24px rgba(0, 0, 0, 0.75);
+}
+.desk__title span { display: block; }
+.desk__lede {
+  margin: clamp(18px, 2vw, 26px) 0 0;
+  max-width: 40ch;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-weight: 300;
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--ink-soft);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9), 0 1px 14px rgba(0, 0, 0, 0.7);
+}
+.desk__eyebrow,
+.desk__cta {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+}
+.desk__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: clamp(22px, 2.6vw, 34px);
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  font-family: monospace;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+  transition: color 0.3s ease;
+}
+.desk__cta-arrow {
+  width: 26px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.3s ease, stroke 0.3s ease;
+}
+.desk__cta:hover { color: var(--accent); }
+.desk__cta:hover .desk__cta-arrow { transform: translateX(5px); stroke: var(--accent); }
+
+/* ── Mobile bottom sheet ────────────────────────────────────── */
+.desk-sheet {
+  position: fixed;
+  z-index: 40;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 22px 20px 24px;
+  border-radius: 18px;
+  background: rgba(18, 15, 12, 0.9);
+  border: 1px solid rgba(216, 195, 161, 0.2);
+  box-shadow: 0 -12px 50px rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(14px);
+}
+.desk-sheet__close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  cursor: pointer;
+}
+.desk-sheet__close svg {
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: var(--ink-soft);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+/* ── Responsive ─────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .desk-card { max-width: 220px; padding: 13px 15px; }
+  .desk__overlay { max-width: min(70vw, 460px); }
+}
+@media (max-width: 640px) {
+  .desk__overlay {
+    top: auto;
+    bottom: auto;
+    top: clamp(72px, 12vh, 120px);
+    transform: none;
+    max-width: 82vw;
+  }
+  .desk__title { font-size: clamp(2.6rem, 15vw, 4.2rem); }
+  .desk__lede { font-size: 14px; }
+  /* reduced parallax already handled by disabling pointer-move on coarse */
+}
+
+/* ── Reduced motion ─────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .desk__amb,
+  .desk__dust i {
+    animation: none !important;
+  }
+  .desk__amb--lamp { opacity: 0.75; }
+  .desk__amb--monitor { opacity: 0.6; }
+  .desk__amb--window { opacity: 0.8; }
+  .desk-spot__glow,
+  .desk-spot__mark,
+  .desk-card,
+  .desk__cta-arrow {
+    transition: none !important;
+  }
+}

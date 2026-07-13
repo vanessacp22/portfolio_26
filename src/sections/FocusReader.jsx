@@ -42,7 +42,7 @@ const ACCORDIONS = [
 ];
 
 const METRICS = [
-  { value: '3+', label: 'Years building' },
+  { value: '12', label: 'Months experience' },
   { value: '10+', label: 'Projects shipped' },
   { value: '5', label: 'Production apps' },
   { value: '∞', label: 'Ideas in queue' },

@@ -75,8 +75,8 @@ function About() {
                 {/* Stats — static anchor at bottom */}
                 <div className="about__stats">
                   <div className="about__stat">
-                    <span className="about__stat-number">3+</span>
-                    <span className="about__stat-label">Years building</span>
+                    <span className="about__stat-number">12</span>
+                    <span className="about__stat-label">Months experience</span>
                   </div>
                   <div className="about__stat">
                     <span className="about__stat-number">10+</span>
@@ -95,6 +95,16 @@ function About() {
 
       {/* iPhone mockup — softly slides + fades away in focus mode */}
       <div className={`phone-mockup${focus ? ' phone-mockup--hidden' : ''}`}>
+        {/* Signifier — invites exploration of the interactive companion app */}
+        <span className="phone-signifier" aria-hidden="true">
+          <span className="phone-signifier__note">psst — it&apos;s interactive</span>
+          <svg className="phone-signifier__arrow" viewBox="0 0 64 60" fill="none">
+            <path d="M6 6 C 2 26, 8 44, 34 52" stroke="#f58a1f" strokeWidth="2.4" strokeLinecap="round" />
+            <path d="M26 47 L34 52 L31 43" stroke="#f58a1f" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </span>
+        <span className="phone-mockup__pulse" aria-hidden="true" />
+
         {/* Side hardware buttons */}
         <span className="phone-mockup__btn phone-mockup__btn--mute" />
         <span className="phone-mockup__btn phone-mockup__btn--vol-up" />

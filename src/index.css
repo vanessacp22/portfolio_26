@@ -34,6 +34,19 @@ body {
   z-index: 10;
 }
 
+.navbar__brand {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+}
+.navbar__logo {
+  font-family: "Playfair Display", Georgia, serif;
+  font-style: italic;
+  font-size: 22px;
+  font-weight: 500;
+  color: #f58a1f;
+  letter-spacing: 0.01em;
+}
 .navbar__label {
   font-family: monospace;
   font-size: 13px;
@@ -41,9 +54,26 @@ body {
   letter-spacing: 0.02em;
 }
 
+.navbar__right {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
 .navbar__links {
   display: flex;
-  gap: 8px;
+  gap: 18px;
+}
+.navbar__status {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #f58a1f;
+  box-shadow: 0 0 10px rgba(245, 138, 31, 0.8);
+  animation: nav-pulse 2.4s ease-in-out infinite;
+}
+@keyframes nav-pulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
 }
 
 .nav-link {
@@ -73,43 +103,103 @@ body {
   z-index: 0;
 }
 
-/* Intro text — top-left */
-.hero__intro {
+/* ── Layer 1 — ambient depth: warm key light + vignette ── */
+.hero__ambient {
   position: absolute;
-  top: 32px;
-  left: 48px;
-  font-family: monospace;
-  font-size: clamp(18px, 2vw, 28px);
-  line-height: 1.4;
-  color: #e8e8e8;
-  margin: 0;
-  z-index: 3;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(48% 46% at 60% 40%, rgba(245, 138, 31, 0.12), transparent 70%),
+    radial-gradient(70% 60% at 50% 24%, rgba(255, 255, 255, 0.025), transparent 62%),
+    radial-gradient(125% 105% at 50% 52%, transparent 52%, rgba(0, 0, 0, 0.6) 100%);
 }
 
-.hero__intro-underline {
+/* ── Layer 3 support — soft halo that lifts the portrait off the type ── */
+.hero__portrait-halo {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  left: 60%;
+  bottom: clamp(268px, 40vh, 404px);
+  width: clamp(360px, 40vw, 600px);
+  height: clamp(360px, 44vh, 520px);
+  transform: translateX(-50%);
+  background: radial-gradient(46% 50% at 50% 46%, rgba(6, 5, 4, 0.72), rgba(6, 5, 4, 0.28) 55%, transparent 74%);
+  filter: blur(26px);
+}
+
+/* ── Left column — index, eyebrow, serif headline ── */
+.hero__lead {
+  position: absolute;
+  top: clamp(84px, 12vh, 118px);
+  left: clamp(32px, 5vw, 92px);
+  z-index: 4;
+  max-width: min(48vw, 560px);
+  pointer-events: none;
+}
+.hero__index {
   display: block;
-  margin-top: 8px;
-  width: 100px;
-  height: 2.5px;
+  font-family: monospace;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  color: #f58a1f;
+  margin-bottom: 16px;
+}
+.hero__eyebrow {
+  margin: 0;
+  font-family: monospace;
+  font-size: 12px;
+  line-height: 1.75;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #cfccc7;
+}
+.hero__eyebrow-rule {
+  display: block;
+  margin-top: 14px;
+  width: 46px;
+  height: 2px;
   background: #f58a1f;
   border-radius: 2px;
+}
+.hero__headline {
+  margin: clamp(26px, 5vh, 64px) 0 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(2.5rem, 4.5vw, 4.7rem);
+  line-height: 1.12;
+  letter-spacing: 0.002em;
+  color: #f6f2ea;
+  text-shadow: 0 2px 30px rgba(0, 0, 0, 0.55);
+}
+.hero__headline em {
+  font-style: italic;
+  color: #f58a1f;
 }
 
 /* Big name — center background */
 .hero__name {
   font-family: "Anton", sans-serif;
-  font-size: clamp(4.5rem, 20vw, 16rem);
-  color: #f58a1f;
+  font-size: clamp(5rem, 21vw, 17rem);
   margin: 0;
   line-height: 1;
   text-transform: uppercase;
   position: absolute;
-  top: 38%;
-  left: 50%;
-  transform: translate(-50%, -52%) scaleX(1.25);
+  top: 40%;
+  left: 60%;
+  transform: translate(-50%, -50%) scaleX(1.1);
   z-index: 1;
   user-select: none;
   pointer-events: none;
+  /* Environmental type — warm, soft, but sits clearly in front of the dots */
+  opacity: 0.55;
+  filter: blur(0.6px);
+  background: linear-gradient(180deg, #f6b064 0%, #e2913a 46%, #c0761f 78%, #9c5d14 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
 }
 
 /* ── Right-side SVG cards ────────────────────────────────── */
@@ -124,142 +214,259 @@ body {
   pointer-events: none;
 }
 
-/* Portrait — center */
+/* Layer 3 — portrait: the anchor. Head + shoulders rise above the type;
+   feathered bottom fades into the composition; behind the cards. */
 .hero__portrait {
   position: absolute;
-  top: 42%;
-  left: 50%;
-  transform: translate(-50%, -58%);
-  width: clamp(200px, 22vw, 300px);
-  height: clamp(200px, 22vw, 300px);
-  object-fit: cover;
-  object-position: top;
-  border-radius: 50%;
+  bottom: clamp(268px, 40vh, 404px);
+  left: 60%;
+  transform: translateX(-50%);
+  width: clamp(360px, 40vw, 600px);
+  height: auto;
+  object-fit: contain;
+  object-position: bottom;
   z-index: 3;
+  pointer-events: none;
+  filter: drop-shadow(0 26px 48px rgba(0, 0, 0, 0.55));
+  /* Feather the lower edge so the torso melts into the scene */
+  -webkit-mask-image: linear-gradient(to bottom, #000 74%, rgba(0, 0, 0, 0.35) 92%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 74%, rgba(0, 0, 0, 0.35) 92%, transparent 100%);
+}
+
+/* Annotation — handwritten note, upper right */
+.hero__annotation-wrap {
+  position: absolute;
+  top: clamp(74px, 10vh, 96px);
+  right: clamp(48px, 8vw, 150px);
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
   pointer-events: none;
 }
 
-/* Annotation — upper right */
-.hero__annotation-wrap {
-  position: absolute;
-  top: 32px;
-  right: 80px;
-  z-index: 3;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 6px;
-}
-
 .hero__annotation {
-  font-family: monospace;
-  font-size: 12px;
-  color: #aaa;
+  font-family: "Caveat", cursive;
+  font-size: clamp(18px, 1.6vw, 24px);
+  line-height: 1.05;
+  color: #f58a1f;
   margin: 0;
-  white-space: nowrap;
+  text-align: center;
 }
 
 .hero__annotation-arrow {
-  width: 46px;
-  height: 38px;
-  margin-left: 8px;
-  opacity: 0.7;
+  width: 42px;
+  height: 34px;
+  margin-right: 18px;
+  opacity: 0.85;
+}
+
+/* ── Location card (right) ── */
+.hero__location {
+  position: absolute;
+  right: clamp(32px, 5vw, 96px);
+  top: 50%;
+  transform: translateY(-30%);
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px 22px;
+  border-radius: 14px;
+  background: rgba(18, 16, 14, 0.66);
+  border: 1px solid rgba(245, 138, 31, 0.28);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(6px);
+}
+.hero__location-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #cfccc7;
+}
+.hero__location-pin {
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: #f58a1f;
+  stroke-width: 1.6;
+}
+.hero__location-city {
+  font-family: monospace;
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  color: #f6f2ea;
+}
+.hero__location-coords {
+  margin-top: 4px;
+  font-family: monospace;
+  font-size: 11px;
+  line-height: 1.6;
+  letter-spacing: 0.08em;
+  color: #8f8a83;
+}
+
+/* ── Vertical scroll label (left edge) ── */
+.hero__scroll-vertical {
+  position: absolute;
+  left: clamp(14px, 2vw, 30px);
+  top: 56%;
+  transform: translateY(-50%) rotate(180deg);
+  writing-mode: vertical-rl;
+  z-index: 4;
+  font-family: monospace;
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #f58a1f;
+  pointer-events: none;
 }
 
 /* Card deck — overlaps bottom of portrait */
 .hero__role-deck {
   position: absolute;
-  bottom: 40px;
+  bottom: clamp(44px, 6vh, 60px);
   left: 0;
   right: 0;
   display: flex;
-  justify-content: center;
+  justify-content: flex-end;
   z-index: 5;
   pointer-events: auto;
 }
 
-/* Scroll indicator — bottom center */
-.hero__scroll {
+/* ── Bottom status bar ── */
+.hero__footer {
   position: absolute;
-  bottom: 10px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
+  bottom: 22px;
+  left: clamp(32px, 5vw, 92px);
+  right: clamp(32px, 5vw, 92px);
   z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
 }
-
-.hero__scroll-text {
+.hero__footer::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.08);
+  z-index: -1;
+}
+.hero__page {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-right: 16px;
+  background: #0e0e0e;
   font-family: monospace;
-  font-size: 11px;
-  color: #555;
-  letter-spacing: 0.08em;
-  text-transform: lowercase;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: #f6f2ea;
 }
+.hero__page span {
+  color: #f58a1f;
+}
+.hero__mouse {
+  padding: 0 14px;
+  background: #0e0e0e;
+}
+.hero__mouse svg {
+  display: block;
+  width: 18px;
+  height: 27px;
+}
+.hero__mouse rect {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.35);
+  stroke-width: 1.4;
+}
+.hero__mouse line {
+  stroke: #f58a1f;
+  stroke-width: 2;
+  stroke-linecap: round;
+  animation: hero-mouse 1.8s ease-in-out infinite;
+}
+@keyframes hero-mouse {
+  0%, 100% { transform: translateY(0); opacity: 0.4; }
+  50% { transform: translateY(3px); opacity: 1; }
+}
+.hero__explore {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding-left: 16px;
+  background: #0e0e0e;
+  font-family: monospace;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #f6f2ea;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+.hero__explore-arrow {
+  width: 30px;
+  height: 30px;
+  fill: none;
+  stroke: #f58a1f;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.3s ease;
+}
+.hero__explore:hover { color: #f58a1f; }
+.hero__explore:hover .hero__explore-arrow { transform: translateX(4px); }
 
-/* ── Role cards (phone-frame style) ─────────────────────── */
+/* ── Role cards — editorial dark cards, weighted to the right ─── */
 .card-deck {
   display: flex;
-  gap: 0;
-  align-items: flex-end;
-}
-
-/* Side cards sit flush against the center, no gap */
-.card-deck .role-card:nth-child(1) {
-  z-index: 1;
-  margin-right: -4px;
-}
-
-.card-deck .role-card:nth-child(3) {
-  z-index: 1;
-  margin-left: -4px;
-}
-
-/* Center card — taller, lifted, on top */
-.card-deck .role-card:nth-child(2) {
-  z-index: 3;
-  height: 288px;
-  transform: translateY(-10px);
-  width: 240px;
+  gap: clamp(14px, 1.6vw, 24px);
+  align-items: stretch;
+  width: min(63vw, 880px);
+  margin-right: clamp(32px, 5vw, 92px);
+  padding-inline: 0;
 }
 
 .role-card {
-  background: #1c1c1c;
+  --rot: 0deg;
+  --ty: 0px;
+  --lift: 0px;
+  flex: 1 1 0;
+  min-width: 0;
+  background: rgba(20, 18, 16, 0.86);
   color: #fff;
-  border-radius: 22px;
-  padding: 16px 20px 14px;
-  width: 210px;
-  height: 248px;
+  border-radius: 18px;
+  padding: clamp(16px, 1.3vw, 22px) clamp(16px, 1.3vw, 22px) clamp(14px, 1vw, 18px);
   display: flex;
   flex-direction: column;
   font-family: monospace;
-  /* gradient silver border using padding-box / border-box trick */
-  border: 1px solid transparent;
-  background-clip: padding-box;
-  background-image: linear-gradient(#1c1c1c, #1c1c1c);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  /* soft ambient shadow + a hairline highlight along the top edge */
   box-shadow:
-    0 24px 60px rgba(0, 0, 0, 0.55),
-    0 0 0 1.5px transparent;
-  /* layered background for border trick */
-  background:
-    linear-gradient(#1c1c1c, #1c1c1c) padding-box,
-    linear-gradient(
-      160deg,
-      #555 0%,
-      #c8c8c8 28%,
-      #e8e8e8 42%,
-      #bbb 55%,
-      #666 70%,
-      #d0d0d0 88%,
-      #555 100%
-    ) border-box;
-  transition: transform 0.35s ease, box-shadow 0.35s ease;
+    0 32px 70px rgba(0, 0, 0, 0.55),
+    0 8px 22px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.13);
+  backdrop-filter: blur(6px);
+  transform: rotate(var(--rot)) translateY(calc(var(--ty) + var(--lift)));
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.4s ease, border-color 0.4s ease;
   position: relative;
   overflow: hidden;
   cursor: default;
 }
+/* Placed by hand — each card a touch different */
+.card-deck .role-card:nth-child(1) { --rot: -0.5deg; --ty: 7px; }
+.card-deck .role-card:nth-child(2) { --rot: 0.4deg;  --ty: -3px; }
+.card-deck .role-card:nth-child(3) { --rot: -0.3deg; --ty: 5px; }
 
 /* Glisten sweep — diagonal light stripe that slides on hover */
 .role-card::before {
@@ -286,42 +493,47 @@ body {
 }
 
 .role-card:hover {
+  --lift: -10px;
+  border-color: rgba(245, 138, 31, 0.4);
   box-shadow:
-    0 36px 90px rgba(0, 0, 0, 0.7),
-    0 0 24px rgba(200, 200, 200, 0.06);
+    0 44px 100px rgba(0, 0, 0, 0.65),
+    0 10px 26px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
 }
 
 .role-card__number {
   color: #f58a1f;
-  font-size: 11px;
-  letter-spacing: 0.05em;
-  margin-bottom: 6px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  margin-bottom: 10px;
 }
 
 .role-card__title {
-  font-size: 20px;
-  font-weight: 700;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(1.35rem, 1.7vw, 1.7rem);
+  font-weight: 500;
   margin: 0 0 6px;
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
   line-height: 1.1;
+  color: #f6f2ea;
 }
 
 .role-card__tagline {
-  color: #888;
-  font-size: 11px;
+  color: #8f8a83;
+  font-size: 12px;
   margin: 0;
   line-height: 1.4;
 }
 
 .role-card__preview {
   flex: 1;
-  margin-top: 10px;
+  margin-top: 14px;
   border-radius: 10px;
   background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%);
-  min-height: 90px;
+  min-height: clamp(96px, 8vw, 128px);
   overflow: hidden;
   position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .role-card__preview-img {
@@ -331,28 +543,56 @@ body {
   height: 100%;
   object-fit: cover;
   object-position: center center;
-  border-radius: 10px;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.role-card:hover .role-card__preview-img {
+  transform: scale(1.04);
 }
 
+.role-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 14px;
+}
 .role-card__pills {
   display: flex;
   flex-wrap: wrap;
   gap: 5px;
-  margin-top: 10px;
 }
 
 .pill {
   display: inline-block;
-  padding: 3px 9px;
+  padding: 4px 9px;
   border-radius: 999px;
   font-size: 9px;
   font-family: monospace;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: #888;
+  color: #a49e96;
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.1);
   white-space: nowrap;
+}
+
+.role-card__arrow {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+}
+.role-card__arrow svg {
+  width: 22px;
+  height: 11px;
+  fill: none;
+  stroke: #f58a1f;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.4s ease;
+}
+.role-card:hover .role-card__arrow svg {
+  transform: translateX(4px);
 }
 
 /* ── Mobile ──────────────────────────────────────────────── */
@@ -360,48 +600,87 @@ body {
   .navbar {
     padding: 16px 20px;
   }
-
   .navbar__label {
     display: none;
   }
-
-  .navbar__links {
-    gap: 4px;
-    flex-wrap: wrap;
+  .navbar__right {
+    gap: 12px;
   }
-
+  .navbar__links {
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
   .nav-link {
     font-size: 12px;
   }
 
-  .hero__intro {
-    top: 20px;
-    left: 20px;
-    font-size: 14px;
-  }
-
-  .hero__annotation-wrap {
+  /* Declutter — hide the desktop-only decorations */
+  .hero__annotation-wrap,
+  .hero__location,
+  .hero__scroll-vertical {
     display: none;
   }
 
+  /* Left column leads, full width */
+  .hero__lead {
+    top: clamp(74px, 12vh, 104px);
+    left: 20px;
+    right: 20px;
+    max-width: none;
+  }
+  .hero__headline {
+    margin-top: clamp(18px, 3vh, 30px);
+    font-size: clamp(2.1rem, 10vw, 3rem);
+  }
+
+  /* Name recedes behind the headline */
   .hero__name {
-    font-size: clamp(3.5rem, 22vw, 6rem);
+    top: 30%;
+    left: 50%;
+    font-size: clamp(3.4rem, 26vw, 7rem);
+    opacity: 0.55;
   }
 
+  /* Portrait sits higher, up toward the nav */
   .hero__portrait {
-    width: clamp(120px, 36vw, 180px);
-    height: clamp(120px, 36vw, 180px);
+    bottom: clamp(300px, 46vh, 470px);
+    left: auto;
+    right: -6%;
+    transform: none;
+    width: clamp(190px, 52vw, 280px);
   }
 
-  .card-deck {
-    gap: 0;
-    transform: scale(0.78);
-    transform-origin: center bottom;
-  }
-
+  /* Cards become a horizontal snap carousel */
   .hero__role-deck {
+    bottom: clamp(56px, 9vh, 84px);
+    left: 0;
+    right: 0;
+    justify-content: flex-start;
+  }
+  .card-deck {
+    width: 100%;
+    margin-right: 0;
+    padding-inline: 20px;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .card-deck::-webkit-scrollbar { display: none; }
+  .role-card {
+    flex: 0 0 72%;
+    scroll-snap-align: center;
+  }
+
+  /* Footer trims to the essentials */
+  .hero__footer {
+    left: 20px;
+    right: 20px;
     bottom: 16px;
   }
+  .hero__mouse { display: none; }
+  .hero__explore { font-size: 11px; gap: 8px; }
 }
 
 /* ── About section ───────────────────────────────────────── */
@@ -510,7 +789,8 @@ body {
 
 /* ── Browser mockup ──────────────────────────────────────── */
 .browser-mockup {
-  flex: 0 0 clamp(460px, 56vw, 740px);
+  /* Minimized so the interactive phone shares the stage */
+  flex: 0 0 clamp(420px, 48vw, 620px);
   display: flex;
   flex-direction: column;
   background: #181818;
@@ -626,8 +906,82 @@ body {
   outline: 2px solid rgba(254, 188, 46, 0.8);
   outline-offset: 2px;
 }
+.bmock-dot--btn {
+  position: relative;
+}
 .bmock-dot--btn.is-active {
   box-shadow: 0 0 0 2px rgba(254, 188, 46, 0.35), 0 0 10px rgba(254, 188, 46, 0.7);
+}
+/* Breathing ring that invites a click while reading mode is off */
+.bmock-dot--btn:not(.is-active)::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 0 rgba(254, 188, 46, 0.55);
+  animation: bmock-yellow-pulse 2.6s ease-out infinite;
+  pointer-events: none;
+}
+@keyframes bmock-yellow-pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(254, 188, 46, 0.6); }
+  70%  { box-shadow: 0 0 0 9px rgba(254, 188, 46, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(254, 188, 46, 0); }
+}
+
+/* ── Browser signifiers — handwritten cues for the two interactions ── */
+.bmock-cue {
+  position: absolute;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  pointer-events: none;
+}
+.bmock-cue__note {
+  font-family: "Caveat", cursive;
+  font-size: 20px;
+  line-height: 1.05;
+  white-space: nowrap;
+}
+.bmock-cue__arrow {
+  flex-shrink: 0;
+  fill: none;
+}
+.bmock-cue__arrow--up { width: 40px; height: 44px; }
+.bmock-cue__arrow--down { width: 40px; height: 44px; }
+.bmock-cue__arrow--left { width: 34px; height: 16px; }
+
+/* "click for reading mode" — in the chrome bar, arrow points left at the dot */
+.bmock-cue--click {
+  top: 15px;
+  left: 62px;
+  align-items: center;
+  animation: bmock-cue-fade 0.6s ease both 0.6s;
+}
+.bmock-cue--click .bmock-cue__note {
+  color: #febc2e;
+  font-size: 18px;
+}
+
+/* "hover the words" — sits below the falling-text play area, arrow points up */
+.bmock-cue--hover {
+  bottom: clamp(96px, 15vh, 150px);
+  left: clamp(24px, 3vw, 40px);
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  animation: bmock-cue-fade 0.6s ease both 0.9s;
+}
+.bmock-cue--hover .bmock-cue__note { color: #f58a1f; }
+
+@keyframes bmock-cue-fade {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bmock-dot--btn:not(.is-active)::after { animation: none; }
+  .bmock-cue { animation: none !important; }
 }
 
 /* Buttons react together on hover, brightening + lifting slightly */
@@ -714,8 +1068,8 @@ body {
 
 /* ── iPhone mockup ───────────────────────────────────────── */
 .phone-mockup {
-  width: clamp(168px, 14.4vw, 210px);
-  height: clamp(336px, 31vw, 456px);
+  width: clamp(182px, 15.6vw, 226px);
+  height: clamp(364px, 33vw, 488px);
   background: #141414;
   border-radius: 40px;
   border: 2px solid rgba(255, 255, 255, 0.85);
@@ -728,10 +1082,56 @@ body {
   gap: 8px;
   position: absolute;
   bottom: clamp(32px, 5vh, 64px);
-  right: clamp(180px, 22vw, 320px);
+  right: clamp(150px, 20vw, 300px);
   z-index: 2;
+  /* Gentle float invites interaction */
+  animation: phone-float 5.5s ease-in-out infinite;
   transition: opacity 0.5s ease,
               transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes phone-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+/* Breathing glow ring — a soft signifier that the phone is live */
+.phone-mockup__pulse {
+  position: absolute;
+  inset: -2px;
+  border-radius: 40px;
+  pointer-events: none;
+  box-shadow: 0 0 0 0 rgba(245, 138, 31, 0.45);
+  animation: phone-pulse 3.2s ease-out infinite;
+}
+@keyframes phone-pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(245, 138, 31, 0.5); }
+  70%  { box-shadow: 0 0 0 16px rgba(245, 138, 31, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(245, 138, 31, 0); }
+}
+
+/* Handwritten "it's interactive" note pointing at the phone */
+.phone-signifier {
+  position: absolute;
+  top: -58px;
+  left: -104px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  pointer-events: none;
+}
+.phone-signifier__note {
+  font-family: "Caveat", cursive;
+  font-size: 24px;
+  line-height: 1;
+  color: #f58a1f;
+  transform: rotate(-6deg);
+  white-space: nowrap;
+}
+.phone-signifier__arrow {
+  width: 56px;
+  height: 52px;
+  margin: 2px 0 0 46px;
 }
 
 /* Softly slides + fades away in Focused Reading Mode */
@@ -739,6 +1139,16 @@ body {
   opacity: 0;
   transform: translateX(48px) scale(0.96);
   pointer-events: none;
+  animation: none;
+}
+.phone-mockup--hidden .phone-signifier,
+.phone-mockup--hidden .phone-mockup__pulse {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .phone-mockup { animation: none; }
+  .phone-mockup__pulse { animation: none; }
 }
 
 /* Side hardware buttons — brushed-metal pills that protrude from the rim */
@@ -867,4 +1277,67 @@ body {
   font-family: monospace;
   text-transform: uppercase;
   color: #aaa;
+}
+
+/* ── About section mobile — placed last so it wins the cascade ────
+   (media queries add no specificity, so these must follow the base
+   .browser-mockup / .phone-mockup rules to override them.) */
+@media (max-width: 640px) {
+  .about {
+    flex-direction: column;
+    align-items: stretch;
+    min-height: auto;
+    overflow: visible;
+    padding: clamp(48px, 7vh, 72px) 18px;
+  }
+  .browser-mockup,
+  .about--focus .browser-mockup {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+  .browser-mockup__screen {
+    padding: 20px 16px 24px;
+    min-height: 0;
+  }
+  .browser-mockup__ft-area {
+    width: 100%;
+    height: 230px;
+    min-height: 230px;
+  }
+  /* Decorative component tree overflows a narrow frame — hide it */
+  .ctree {
+    display: none;
+  }
+  .about__stats {
+    gap: 22px;
+    flex-wrap: wrap;
+  }
+  /* Phone drops below the browser instead of overlapping it.
+     `relative` (not static) keeps the signifier anchored to the phone. */
+  .phone-mockup {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    margin: 58px auto 0;
+    animation: none;
+  }
+  .phone-mockup--hidden {
+    display: none;
+  }
+  /* Signifier centres above the stacked phone */
+  .phone-signifier {
+    top: -46px;
+    left: 50%;
+    transform: translateX(-50%);
+    align-items: center;
+  }
+  .phone-signifier__note {
+    font-size: 21px;
+  }
+  .phone-signifier__arrow {
+    margin: 0;
+    width: 40px;
+    height: 32px;
+    align-self: center;
+  }
 }
