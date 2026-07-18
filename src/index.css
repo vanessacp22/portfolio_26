@@ -622,38 +622,51 @@ body {
     display: none;
   }
 
-  /* Left column leads, full width */
+  /* ── Mobile hero = one cohesive layered scene, scaled to the phone ──
+     Headline + oversized name + portrait overlap as a single image in the
+     upper portion; the role cards sit lower, resized. Nothing is clipped. */
+
+  /* Headline sits upper-left so the portrait has room to the right/below */
   .hero__lead {
-    top: clamp(74px, 12vh, 104px);
-    left: 20px;
-    right: 20px;
-    max-width: none;
+    top: clamp(74px, 11vh, 96px);
+    left: 22px;
+    right: auto;
+    max-width: 62%;
   }
   .hero__headline {
-    margin-top: clamp(18px, 3vh, 30px);
-    font-size: clamp(2.1rem, 10vw, 3rem);
+    margin-top: clamp(14px, 2.5vh, 22px);
+    font-size: clamp(1.65rem, 7vw, 2.05rem);
   }
 
-  /* Name recedes behind the headline */
+  /* Oversized name — the backdrop the portrait rises out of */
   .hero__name {
-    top: 30%;
-    left: 50%;
-    font-size: clamp(3.4rem, 26vw, 7rem);
-    opacity: 0.55;
+    top: clamp(250px, 34vh, 320px);
+    left: 58%;
+    font-size: clamp(3rem, 24vw, 6.5rem);
+    opacity: 0.5;
   }
 
-  /* Portrait sits higher, up toward the nav */
+  /* Portrait — wide 2:1 source, so it spans most of the width to bring the
+     face up to size; weighted right (like desktop) so the headline column
+     on the left stays readable; torso tucks behind the cards */
   .hero__portrait {
-    bottom: clamp(300px, 46vh, 470px);
-    left: auto;
-    right: -6%;
-    transform: none;
-    width: clamp(190px, 52vw, 280px);
+    bottom: clamp(300px, 40vh, 400px);
+    left: 58%;
+    right: auto;
+    transform: translateX(-50%);
+    width: clamp(300px, 92vw, 420px);
+  }
+  .hero__portrait-halo {
+    bottom: clamp(300px, 40vh, 400px);
+    left: 58%;
+    width: clamp(180px, 46vw, 240px);
+    height: clamp(150px, 22vh, 210px);
+    transform: translateX(-50%);
   }
 
-  /* Cards become a horizontal snap carousel */
+  /* Role cards — resized, weighted low, horizontal snap carousel */
   .hero__role-deck {
-    bottom: clamp(56px, 9vh, 84px);
+    bottom: clamp(56px, 9vh, 88px);
     left: 0;
     right: 0;
     justify-content: flex-start;
@@ -661,7 +674,7 @@ body {
   .card-deck {
     width: 100%;
     margin-right: 0;
-    padding-inline: 20px;
+    padding-inline: 22px;
     gap: 12px;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
@@ -669,18 +682,43 @@ body {
   }
   .card-deck::-webkit-scrollbar { display: none; }
   .role-card {
-    flex: 0 0 72%;
+    flex: 0 0 68%;
     scroll-snap-align: center;
   }
 
-  /* Footer trims to the essentials */
+  /* Footer trims to the essentials, pinned to the bottom */
   .hero__footer {
-    left: 20px;
-    right: 20px;
+    left: 22px;
+    right: 22px;
     bottom: 16px;
   }
   .hero__mouse { display: none; }
   .hero__explore { font-size: 11px; gap: 8px; }
+}
+
+/* Short phones (e.g. iPhone SE) — compress the scene so the headline stays
+   readable beside the portrait and the cards clear the footer. */
+@media (max-width: 640px) and (max-height: 740px) {
+  .hero__lead {
+    top: clamp(58px, 8vh, 78px);
+    max-width: 56%;
+  }
+  .hero__headline {
+    margin-top: 12px;
+    font-size: clamp(1.45rem, 6.2vw, 1.75rem);
+  }
+  .hero__name {
+    top: clamp(214px, 33vh, 280px);
+    left: 62%;
+    font-size: clamp(2.6rem, 22vw, 5rem);
+  }
+  .hero__portrait,
+  .hero__portrait-halo {
+    bottom: clamp(266px, 42vh, 320px);
+    left: 62%;
+  }
+  .hero__portrait { width: clamp(260px, 80vw, 340px); }
+  .hero__role-deck { bottom: clamp(48px, 8vh, 72px); }
 }
 
 /* ── About section ───────────────────────────────────────── */
@@ -950,12 +988,15 @@ body {
 .bmock-cue__arrow--up { width: 40px; height: 44px; }
 .bmock-cue__arrow--down { width: 40px; height: 44px; }
 .bmock-cue__arrow--left { width: 34px; height: 16px; }
+.bmock-cue__arrow--curveup { width: 32px; height: 28px; }
 
-/* "click for reading mode" — in the chrome bar, arrow points left at the dot */
+/* "click for reading mode" — sits just below the chrome bar so it never
+   covers the URL; the arrow curves up to the yellow reading-mode dot. */
 .bmock-cue--click {
-  top: 15px;
-  left: 62px;
-  align-items: center;
+  top: 46px;
+  left: 16px;
+  align-items: flex-end;
+  gap: 2px;
   animation: bmock-cue-fade 0.6s ease both 0.6s;
 }
 .bmock-cue--click .bmock-cue__note {
@@ -1306,6 +1347,10 @@ body {
   }
   /* Decorative component tree overflows a narrow frame — hide it */
   .ctree {
+    display: none;
+  }
+  /* Hover/click signifiers don't apply on touch and crowd the frame */
+  .bmock-cue {
     display: none;
   }
   .about__stats {

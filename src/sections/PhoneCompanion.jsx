@@ -66,7 +66,8 @@ const NAV_ITEMS = [
     key: 'youtube',
     title: 'YouTube',
     desc: 'Building in public',
-    href: '#youtube',
+    href: 'https://www.youtube.com/@nessythefinessyyy',
+    external: true,
     preview: 'Latest video',
     Icon: IconYouTube,
   },
@@ -74,7 +75,8 @@ const NAV_ITEMS = [
     key: 'instagram',
     title: 'Instagram',
     desc: 'Behind the scenes',
-    href: '#instagram',
+    href: 'https://www.instagram.com/nessythefinessy/',
+    external: true,
     preview: 'Creative work',
     Icon: IconInstagram,
   },
@@ -82,7 +84,8 @@ const NAV_ITEMS = [
     key: 'linkedin',
     title: 'LinkedIn',
     desc: 'Notes & writing',
-    href: '#linkedin',
+    href: 'https://www.linkedin.com/in/vanessa-perez-754375227/',
+    external: true,
     preview: 'Professional writing',
     Icon: IconLinkedIn,
   },
@@ -90,7 +93,8 @@ const NAV_ITEMS = [
     key: 'pilates',
     title: 'Book a Pilates Class',
     desc: 'Mindbody',
-    href: '#pilates',
+    href: 'https://www.mindbodyonline.com/explore/fitness/instructors/vanessa-p-d05fb5eb',
+    external: true,
     preview: 'Booking experience',
     Icon: IconPilates,
   },
@@ -98,11 +102,12 @@ const NAV_ITEMS = [
 
 const FOCUS = ['React', 'UX/UI', 'Systems Design'];
 
-function NavRow({ title, desc, href, preview, Icon, onPreview }) {
+function NavRow({ title, desc, href, external, preview, Icon, onPreview }) {
   return (
     <a
       className="pc__row"
       href={href}
+      {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : null)}
       data-preview={preview}
       onMouseEnter={() => onPreview?.(preview)}
       onMouseLeave={() => onPreview?.(null)}

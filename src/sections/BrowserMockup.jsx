@@ -144,9 +144,9 @@ function BrowserMockup({ children, focus = false, onToggleFocus }) {
       {!focus && (
         <>
           <span className="bmock-cue bmock-cue--click" aria-hidden="true">
-            <svg className="bmock-cue__arrow bmock-cue__arrow--left" viewBox="0 0 44 20" fill="none">
-              <path d="M42 10 H9" stroke="#febc2e" strokeWidth="2.4" strokeLinecap="round" />
-              <path d="M16 4 L8 10 L16 16" stroke="#febc2e" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+            <svg className="bmock-cue__arrow bmock-cue__arrow--curveup" viewBox="0 0 40 34" fill="none">
+              <path d="M30 32 C 20 28, 12 20, 11 6" stroke="#febc2e" strokeWidth="2.4" strokeLinecap="round" />
+              <path d="M5 12 L11 4 L18 9" stroke="#febc2e" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
             <span className="bmock-cue__note">click for reading mode</span>
           </span>
