@@ -99,6 +99,19 @@ const PROJECTS = [
     image: null, // → '/covers/amenti.jpg'
     imageAlt: 'A glowing circular portal over a dark, misty landscape.',
   },
+  {
+    id: 'physics',
+    number: '07',
+    title: 'Physics Simulator',
+    category: 'Engineering / Simulation',
+    tags: ['Systems', 'Experiments'],
+    desc: 'A 2D rigid-body physics sandbox written in C++, compiled to WebAssembly and playable in the browser.',
+    href: 'https://vanessacp22.github.io/PhysicsSimulator/',
+    external: true,
+    tone: 'physics',
+    image: null,
+    imageAlt: 'Colored physics particles scattered across a dark simulation canvas.',
+  },
 ];
 
 /* Reveal variants — the site's easing, understated distances. */
@@ -123,6 +136,7 @@ function Cover({ project }) {
     <a
       className={`sw-cover sw-cover--${project.tone}`}
       href={project.href}
+      {...(project.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
       aria-label={`${project.title} — ${project.category}. ${project.desc}`}
     >
       {project.image && (
@@ -145,7 +159,7 @@ function Cover({ project }) {
           <span className="sw-cover__rule" aria-hidden="true" />
           <span className="sw-cover__desc">{project.desc}</span>
           <span className="sw-cover__view">
-            View Exhibit <Arrow />
+            {project.external ? 'Launch Demo' : 'View Exhibit'} <Arrow />
           </span>
         </span>
       </span>
